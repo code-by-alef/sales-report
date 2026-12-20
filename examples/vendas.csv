@@ -1,0 +1,23 @@
+date,order_id,sku,product_name,quantity,unit_price
+2026-06-02,V-001,001,Caneta azul,8,4.50
+2026-06-02,V-001,002,Caderno pautado,3,24.90
+2026-06-03,V-002,004,Marcador pastel,12,7.90
+2026-06-04,V-003,003,Estojo de tecido,7,32.00
+2026-06-04,V-004,001,Caneta azul,14,4.50
+2026-06-05,V-005,005,Bloco adesivo,8,9.80
+2026-06-06,V-006,002,Caderno pautado,10,24.90
+2026-06-06,V-006,001,Caneta azul,9,4.50
+2026-06-08,V-007,004,Marcador pastel,8,7.90
+2026-06-09,V-008,002,Caderno pautado,6,24.90
+2026-06-09,V-008,003,Estojo de tecido,4,32.00
+2026-06-10,V-009,001,Caneta azul,18,4.50
+2026-06-11,V-010,005,Bloco adesivo,12,9.80
+2026-06-12,V-011,002,Caderno pautado,11,24.90
+2026-06-12,V-011,004,Marcador pastel,10,7.90
+2026-06-13,V-012,003,Estojo de tecido,5,32.00
+2026-06-15,V-013,001,Caneta azul,10,4.50
+2026-06-15,V-013,005,Bloco adesivo,9,9.80
+2026-06-16,V-014,004,Marcador pastel,14,7.90
+2026-06-17,V-015,002,Caderno pautado,7,24.90
+2026-06-17,V-015,001,Caneta azul,15,4.50
+2026-06-18,V-016,003,Estojo de tecido,4,32.00
