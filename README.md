@@ -86,4 +86,6 @@ python -m sales_report.launcher
 
 Run `SalesReport.bat --check` to verify startup and PowerPoint export without opening the browser.
 
-[Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
+## Licença / License
+
+[MIT](LICENSE) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
