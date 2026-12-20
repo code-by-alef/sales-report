@@ -68,7 +68,9 @@ class WebTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((page.status_code, example.status_code), (200, 200))
         self.assertIn("Vendas de exemplo", page.text)
         self.assertIn("Exportar PowerPoint", page.text)
-        self.assertTrue(example.text.startswith(HEADER))
+        dataset, issues = parse_csv(example.content, "vendas-exemplo.csv")
+        self.assertFalse(issues)
+        self.assertIsNotNone(dataset)
 
     async def test_filters_on_page_and_exports_same_period_as_native_charts(self):
         location = await self.report_location()
