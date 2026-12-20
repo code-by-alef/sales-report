@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatório de Vendas</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  <script defer src="{{ url_for('static', path='/chart.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Relatório de Vendas</a>
+      <a class="top-link" href="{{ url_for('example') }}">Baixar CSV de exemplo</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Resumo de vendas</h1>
+        {% if dataset %}
+        <p class="source">Fonte dos dados <strong>{{ dataset.name }}</strong>{% if key != 'exemplo' %} <a href="{{ url_for('home') }}">Usar exemplo</a>{% endif %}</p>
+        {% endif %}
+      </div>
+      {% if report %}
+      <a class="button primary export" href="{{ url_for('export').include_query_params(dataset=key, start=start, end=end) }}"><span aria-hidden="true">↓</span> Exportar PowerPoint</a>
+      {% endif %}
+    </div>
+
+    <section class="controls" aria-label="Fonte e período">
+      {% if dataset %}
+      <form class="period-form" method="get" action="{{ url_for('home') }}">
+        <input type="hidden" name="dataset" value="{{ key }}">
+        <div><label for="start">Data inicial</label><input id="start" name="start" type="date" value="{{ start }}" required></div>
+        <div><label for="end">Data final</label><input id="end" name="end" type="date" value="{{ end }}" required></div>
+        <button class="button" type="submit">Aplicar período</button>
+      </form>
+      {% endif %}
+      <form class="upload-form" method="post" enctype="multipart/form-data"
+            action="{{ url_for('upload').include_query_params(dataset=key, start=start, end=end) if dataset else url_for('upload') }}">
+        <div><label for="file">CSV de vendas</label><input id="file" name="file" type="file" accept=".csv,text/csv" required></div>
+        <button class="button" type="submit">Carregar CSV</button>
+      </form>
+    </section>
+
+    {% if error %}
+    <section class="notice" role="alert">
+      <p>{{ error }}</p>
+      {% if not dataset %}<a href="{{ url_for('home') }}">Abrir vendas de exemplo</a>{% endif %}
+    </section>
+    {% endif %}
+    {% if issues %}
+    <section class="notice" role="alert">
+      <h2>Revise o CSV enviado</h2>
+      <p>O relatório abaixo usa a fonte anterior. Corrija o arquivo e carregue de novo.</p>
+      <ul>{% for issue in issues %}
+        <li>{% if issue.line %}Linha {{ issue.line }} · {% endif %}<strong>{{ issue.field }}</strong> · {{ issue.message }}</li>
+      {% endfor %}</ul>
+      {% if issue_count > issues | length %}<p>Mostrando {{ issues | length }} de {{ issue_count }} erros.</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if report %}
+    <section aria-label="Indicadores do período">
+      <div class="section-label">Período de {{ report.start | period }} a {{ report.end | period }}</div>
+      <dl class="metrics">
+        {% for label, value in metrics %}<div class="metric"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+      </dl>
+    </section>
+    {% if report.orders %}
+    <div class="charts">
+      <section class="panel trend" aria-labelledby="trend-title">
+        <h2 id="trend-title">Evolução das vendas</h2>
+        <p class="sub">Valor em R$ {{ report.granularity }}</p>
+        <canvas id="trend-chart" role="img" aria-label="Gráfico de linha do total vendido {{ report.granularity }}. Os valores estão disponíveis na tabela abaixo."></canvas>
+        <script id="trend-data" type="application/json">[
+          {% for day, value in report.trend %}{{ [day | trend_label, value] | tojson }}{% if not loop.last %},{% endif %}{% endfor %}
+        ]</script>
+        <details>
+          <summary>Ver dados da evolução</summary>
+          <table><thead><tr><th scope="col">Período</th><th scope="col">Total vendido</th></tr></thead>
+          <tbody>{% for day, value in report.trend %}<tr><td>{{ day | period }}</td><td>{{ value | currency }}</td></tr>{% endfor %}</tbody></table>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="rank-title">
+        <h2 id="rank-title">Produtos mais vendidos</h2>
+        <p class="sub">Até 5 produtos por unidades vendidas</p>
+        <ol class="rank">
+          {% for product in report.products %}
+          <li><div class="rank-row"><span>{{ product.name }} <small>· {{ product.sku }}</small></span><strong>{{ product.units | integer }}</strong></div>
+            <div class="bar-track" aria-hidden="true"><div style="--fill: {{ (product.units * 100 / report.products[0].units) | round(2) }}%"></div></div></li>
+          {% endfor %}
+        </ol>
+      </section>
+    </div>
+    {% else %}
+    <section class="panel empty" role="status"><h2>Nenhuma venda no período</h2><p>Altere as datas para consultar outro intervalo.</p></section>
+    {% endif %}
+    {% endif %}
+  </main>
+</body>
+</html>
