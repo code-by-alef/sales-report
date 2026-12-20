@@ -8,6 +8,8 @@ Uma pequena loja pode usar esta página local no fechamento das vendas. Escolha 
 
 ### Usar no Windows
 
+Baixe e extraia o ZIP em [Releases](https://github.com/code-by-alef/sales-report/releases) ou use uma cópia do repositório. Mantenha o lançador na pasta extraída com os demais arquivos.
+
 1. Abra [SalesReport.bat](SalesReport.bat). Use Python 3.11 ou superior. Na primeira execução, o lançador precisa de internet para instalar as dependências no ambiente virtual do projeto.
 2. A página abre com os dados fictícios de uma papelaria. Baixe o [CSV de exemplo](examples/vendas.csv) ou selecione um arquivo próprio e clique em **Carregar CSV**.
 3. Escolha as duas datas e clique em **Aplicar período**. Ambas as datas entram no cálculo.
@@ -48,6 +50,8 @@ A small shop can use this local web page to review sales at the end of a period.
 
 ### Run on Windows
 
+Download and extract the ZIP from [Releases](https://github.com/code-by-alef/sales-report/releases), or use a copy of the repository. Keep the launcher in the extracted folder with the rest of the files.
+
 1. Open [SalesReport.bat](SalesReport.bat) with Python 3.11 or later. The launcher needs an internet connection on the first run to install dependencies in the project's virtual environment.
 2. The page opens with fictional stationery shop sales. Download the [example CSV](examples/vendas.csv) or choose your own file and select **Carregar CSV**.
 3. Select both dates and click **Aplicar período**. Both dates are included in the calculation.
@@ -81,3 +85,5 @@ python -m sales_report.launcher
 ```
 
 Run `SalesReport.bat --check` to verify startup and PowerPoint export without opening the browser.
+
+[Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
